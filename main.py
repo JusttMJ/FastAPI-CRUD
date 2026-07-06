@@ -4,12 +4,10 @@ from typing import List
 import models, schemas
 from database import engine, get_db
 
-# This line automatically creates the tables in your Neon Postgres database
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Conference API with Venues")
 
-# --- SPEAKERS CRUD ---
 @app.post("/speakers/", response_model=schemas.Speaker)
 def create_speaker(speaker: schemas.SpeakerCreate, db: Session = Depends(get_db)):
     db_speaker = models.Speaker(**speaker.model_dump())
@@ -29,8 +27,6 @@ def read_speaker(speaker_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Speaker not found")
     return db_speaker
 
-
-# --- TALKS CRUD ---
 @app.post("/talks/", response_model=schemas.Talk)
 def create_talk(talk: schemas.TalkCreate, db: Session = Depends(get_db)):
     db_talk = models.Talk(**talk.model_dump())
@@ -51,7 +47,6 @@ def read_talk(talk_id: int, db: Session = Depends(get_db)):
     return db_talk
 
 
-# --- VENUES CRUD (Challenge Implementation) ---
 @app.post("/venues/", response_model=schemas.Venue)
 def create_venue(venue: schemas.VenueCreate, db: Session = Depends(get_db)):
     db_venue = models.Venue(**venue.model_dump())
